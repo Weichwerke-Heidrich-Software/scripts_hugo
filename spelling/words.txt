@@ -1,0 +1,74 @@
+# Words accepted in all languages and all repositories, one per line.
+
+# Company and people
+Heidrich
+Weichwerke
+wwh
+
+# Address and legal identifiers
+Hirschmorgen
+Im
+Leimen
+USt
+IdNr
+
+# Products, services and organisations
+BOMnipotent
+bomnipotent
+AUNOVIS
+Grype
+grype
+IONOS
+ISC
+Jitsi
+Klender
+Secvisogram
+Vyte
+cwenum
+xitca
+
+# Security and supply chain terms
+CSAF
+CSAFs
+CWE
+SBOM
+SBOMs
+TLP
+bom
+
+# Technical terms
+TOML
+config
+smtp
+standalone
+stdout
+
+# Legal and privacy terms
+DNT
+DPO
+DSGVO
+GDPR
+ICAC
+PAIA
+POPIA
+gifs
+pcms
+
+# German
+Bash
+Betaphase
+Bezahlplattformen
+Coden
+Metadaten
+Schweregrad
+Serialisierung
+Videocall
+Videocalls
+gehostet
+gehostete
+hosten
+inkludieren
+rollenbasierter
+
+# Abbreviations
+etc
