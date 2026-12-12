@@ -11,9 +11,9 @@ cd content
 md_files=$(find . -type f -name "*.md")
 index_regex='\[[^\]]+\]\([^)]+index\.html[^\)]*\)'
 links_to_index_html=()
-# Match links (not starting with http, mailto or a #) whose path part does not end with a slash.
+# Match links (not starting with http, mailto, # or a shortcode like relref) whose path part does not end with a slash.
 # Allow URLs where the path ends with a slash but is followed by a query or fragment (/? or /#).
-no_slash_regex='\[[^\]]+\]\((?!http|mailto|#)[^?#\)]*(?<!/|\.svg|\.png|\.jpg|\.jpeg|\.gif)(?:[?#][^)]*)?\)'
+no_slash_regex='\[[^\]]+\]\((?!http|mailto|#|\{\{)[^?#\)]*(?<!/|\.svg|\.png|\.jpg|\.jpeg|\.gif)(?:[?#][^)]*)?\)'
 links_not_ending_with_slash=()
 for file in $md_files; do
     if grep -qP "$index_regex" "$file"; then
@@ -55,7 +55,7 @@ exceptional_links=("/images/" "/privacy-policy/" "/refund-policy/" "/terms/")
 
 for lang in "${supported_translations[@]}"; do
     files=$(find . -type f -name "*.$lang.md")
-    links_to_english_pages=$(grep -rnP "\[[^\]]+\]\((?!http|mailto|/$lang|#)[^)]+\)" $files || true)
+    links_to_english_pages=$(grep -rnP "\[[^\]]+\]\((?!http|mailto|/$lang|#|\{\{)[^)]+\)" $files || true)
     for link in "${exceptional_links[@]}"; do
         links_to_english_pages=$(echo "$links_to_english_pages" | grep -v "$link" || true)
     done
